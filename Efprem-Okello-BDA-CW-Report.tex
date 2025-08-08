@@ -1,0 +1,277 @@
+\documentclass[preprint, 3p,
+authoryear]{elsarticle} %review=doublespace preprint=single 5p=2 column
+%%% Begin My package additions %%%%%%%%%%%%%%%%%%%
+
+\usepackage[hyphens]{url}
+
+  \journal{Systematic Reviews} % Sets Journal name
+
+\usepackage{graphicx}
+%%%%%%%%%%%%%%%% end my additions to header
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+% TODO: Currently lineno needs to be loaded after amsmath because of conflict
+% https://github.com/latex-lineno/lineno/issues/5
+\usepackage{lineno} % add
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \usepackage{fontspec}
+  \ifxetex
+    \usepackage{xltxtra,xunicode}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+  \newcommand{\euro}{€}
+\fi
+% use microtype if available
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={},
+            pdftitle={EFPREM OKELLO BIG DATA ANALYTICS COURSEWORK REPORT (GitHub:https://github.com/EfpremOkello/Big-Data-Analytics-CW1)},
+            colorlinks=false,
+            urlcolor=blue,
+            linkcolor=magenta,
+            pdfborder={0 0 0}}
+
+\setcounter{secnumdepth}{5}
+% Pandoc toggle for numbering sections (defaults to be off)
+
+
+% tightlist command for lists without linebreak
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@maketitle}{\newpage\vskip2em\begin{center}\LARGE\textbf{\@title}\par\vskip1em\large\textit{\@subtitle}\end{center}\vskip1.5em}
+\makeatother
+
+
+
+\begin{document}
+
+
+\begin{frontmatter}
+
+  \title{EFPREM OKELLO BIG DATA ANALYTICS COURSEWORK REPORT
+(GitHub:https://github.com/EfpremOkello/Big-Data-Analytics-CW1)}
+    \author[Uganda Christian University]{Efprem Okello - J25M19/001,
+Access Number - B31324%
+  \corref{cor1}%
+  }
+   \ead{okelloefprem@gmail.com} 
+      \affiliation[Uganda Christian University]{
+    organization={Department of Computing and
+Technology},addressline={P.O. Box 4},city={Kampala},country={Uganda},}
+    \cortext[cor1]{Corresponding author}
+  
+  \begin{abstract}
+  This report evaluates machine learning models for a regression task
+  using the Housing Prices Dataset from Kaggle
+  (yasserh/housing-prices-dataset), preprocessed with PCA (98\% variance
+  retained). Baseline models showed overfitting (train MSE: 267.33B,
+  test MSE: 2.45T) and underfitting (train MSE: 2.04T, test MSE: 3.61T),
+  highlighting the need for balanced complexity. The SGD Regressor
+  achieved the lowest validation MSE (1.95T), followed by Ridge
+  Regression (1.95T), while the ensemble model with tuned
+  hyperparameters (max\_depth: 10, min\_samples\_split: 5,
+  n\_estimators: 200) yielded a test MSE of 2.19T and an R² score of
+  0.53, indicating moderate predictive power. A learning rate of 0.001
+  optimized gradient-based model performance (validation MSE: 1.96T). To
+  address SGD convergence issues and enhance accuracy, we recommend
+  increasing max\_iter, exploring regularization (e.g., Lasso),
+  improving feature engineering, testing advanced ensembles (e.g.,
+  XGBoost), and validating on a larger test set for robust deployment.
+  \end{abstract}
+    \begin{keyword}
+    Big Data Analytics \sep Machine Learning \sep Regression
+Analysis \sep Housing Price Prediction \sep Principal Component
+Analysis \sep Model Evaluation \sep Hyperparameter Tuning \sep 
+    Ensemble Learning
+  \end{keyword}
+  
+ \end{frontmatter}
+
+\section{Introduction}\label{introduction}
+
+This report presents the performance analysis of various machine
+learning models applied to a regression task. The dataset was
+preprocessed using Principal Component Analysis (PCA), and models
+including SGD Regressor, Ridge Regression, and an ensemble model were
+evaluated. The analysis highlights issues of overfitting and
+underfitting, hyperparameter tuning results, and the impact of learning
+rates on model performance.
+
+\section{Data Source}\label{data-source}
+
+Data Source (Highlighted): The dataset used for this analysis was
+sourced from {[}Your Data Source{]}. Please replace this placeholder
+with the specific source of your dataset, e.g., a public repository,
+internal database, or data provider. Details such as the dataset's
+origin, collection method, and any preprocessing steps (beyond PCA)
+should be included here to provide context for the analysis.
+
+\section{Data Preprocessing}\label{data-preprocessing}
+
+Principal Component Analysis (PCA) was applied to reduce the
+dimensionality of the dataset. The selected principal components
+captured 98\% of the total variance (Explained Variance Ratio: 0.98),
+ensuring minimal information loss while simplifying the feature space
+for modeling.
+
+\section{Model Performance}\label{model-performance}
+
+\subsection{Overfitting and
+Underfitting}\label{overfitting-and-underfitting}
+
+Two baseline models were evaluated to identify overfitting and
+underfitting:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Overfitting Example:} The training Mean Squared Error (MSE)
+  was 267,332,325,731.20, while the test MSE was 2,454,493,620,995.35.
+  The large gap indicates the model overfit the training data, failing
+  to generalize to the test set.
+\item
+  \textbf{Underfitting Example:} The training MSE was
+  2,044,852,240,170.99, and the test MSE was 3,612,055,188,515.75. High
+  errors on both sets suggest the model was too simple to capture the
+  data's patterns.
+\end{itemize}
+
+\section{SGD Regressor}\label{sgd-regressor}
+
+The Stochastic Gradient Descent (SGD) Regressor achieved a validation
+MSE of 1,945,905,008,859.92. A convergence warning indicated that the
+maximum number of iterations was reached before convergence. Increasing
+max\_iter or adjusting the learning rate could improve performance.
+
+\section{Ridge Regression}\label{ridge-regression}
+
+Ridge Regression with L2 regularization yielded a validation MSE of
+1,947,310,364,224.64, slightly higher than the SGD Regressor. This model
+benefits from regularization to mitigate overfitting, making it a robust
+baseline.
+
+\section{Hyperparameter Tuning}\label{hyperparameter-tuning}
+
+A tree-based ensemble model (e.g., Random Forest) was tuned, resulting
+in the following optimal hyperparameters:
+
+\begin{itemize}
+\tightlist
+\item
+  max\_depth: 10
+\item
+  min\_samples\_split: 5
+\item
+  \(n_(estimators)\): 200
+\end{itemize}
+
+These parameters balance model complexity and generalization.
+
+\section{Learning Rate Analysis}\label{learning-rate-analysis}
+
+The impact of learning rates on a gradient-based model was evaluated:
+
+\begin{itemize}
+\tightlist
+\item
+  Learning Rate 0.1: Validation MSE = 2,553,569,301,184.96
+\item
+  Learning Rate 0.01: Validation MSE = 2,126,659,885,060.90
+\item
+  Learning Rate 0.001: Validation MSE = 1,956,192,154,547.39
+\end{itemize}
+
+The smallest learning rate (0.001) produced the lowest validation MSE,
+indicating better convergence.
+
+\section{Ensemble Model}\label{ensemble-model}
+
+The ensemble model achieved a validation MSE of 2,071,903,070,484.68,
+higher than the SGD and Ridge models. The final ensemble model,
+evaluated on the test set, produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Test MSE: 2,188,387,015,192.93
+\item
+  Test R² Score: 0.53
+\end{itemize}
+
+The R² score of 0.53 indicates moderate predictive power, explaining
+53\% of the target variable's variance.
+
+\section{Discussion}\label{discussion}
+
+The analysis reveals several insights:
+
+\begin{itemize}
+\tightlist
+\item
+  PCA effectively reduced dimensionality while retaining 98\% of the
+  data's variance.
+\item
+  Overfitting and underfitting were observed in baseline models,
+  highlighting the need for balanced model complexity.
+\item
+  The SGD Regressor and Ridge Regression performed similarly, with SGD
+  slightly outperforming but requiring convergence tuning.
+\item
+  The ensemble model's performance was moderate, suggesting potential
+  for improvement through feature engineering or further hyperparameter
+  optimization.
+\item
+  Smaller learning rates improved model performance, emphasizing the
+  importance of careful tuning in gradient-based models.
+\end{itemize}
+
+\section{Conclusion}\label{conclusion}
+
+The evaluated models provide a foundation for the regression task, with
+the SGD Regressor showing the best validation performance (MSE:
+1,945,905,008,859.92). However, the final ensemble model's test R² score
+of 0.53 indicates moderate predictive accuracy. Future work should focus
+on addressing the SGD convergence issue, exploring additional feature
+engineering, and testing other ensemble methods to improve
+generalization. Recommendations
+
+Increase max\_iter for the SGD Regressor to ensure convergence.
+Experiment with additional regularization techniques (e.g., Lasso,
+Elastic Net) to further mitigate overfitting. Enhance feature
+engineering to reduce underfitting in simpler models. Test alternative
+ensemble methods, such as Gradient Boosting or XGBoost, with tuned
+learning rates. Validate the final model on a larger test set to confirm
+robustness.
+
+\newpage
+
+\renewcommand\refname{References}
+\bibliography{FinalExams.bib}
+
+
+\end{document}

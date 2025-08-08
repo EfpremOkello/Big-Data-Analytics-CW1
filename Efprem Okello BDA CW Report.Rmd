@@ -1,0 +1,152 @@
+---
+title: "EFPREM OKELLO BIG DATA ANALYTICS COURSEWORK REPORT (GitHub:https://github.com/EfpremOkello/Big-Data-Analytics-CW1)"
+author:
+  - name: Efprem Okello - J25M19/001, Access Number - B31324
+    email: okelloefprem@gmail.com
+    affiliation: Uganda Christian University
+    correspondingauthor: true
+address:
+  - code: Uganda Christian University
+    organization: Department of Computing and Technology
+    addressline: P.O. Box 4
+    city: Kampala
+    country: Uganda
+abstract: |
+  This report evaluates machine learning models for a regression task using the Housing Prices Dataset from Kaggle (yasserh/housing-prices-dataset), preprocessed with PCA (98% variance retained). Baseline models showed overfitting (train MSE: 267.33B, test MSE: 2.45T) and underfitting (train MSE: 2.04T, test MSE: 3.61T), highlighting the need for balanced complexity. The SGD Regressor achieved the lowest validation MSE (1.95T), followed by Ridge Regression (1.95T), while the ensemble model with tuned hyperparameters (max_depth: 10, min_samples_split: 5, n_estimators: 200) yielded a test MSE of 2.19T and an R² score of 0.53, indicating moderate predictive power. A learning rate of 0.001 optimized gradient-based model performance (validation MSE: 1.96T). To address SGD convergence issues and enhance accuracy, we recommend increasing max_iter, exploring regularization (e.g., Lasso), improving feature engineering, testing advanced ensembles (e.g., XGBoost), and validating on a larger test set for robust deployment.
+keywords:
+  - Big Data Analytics
+  - Machine Learning
+  - Regression Analysis
+  - Housing Price Prediction
+  - Principal Component Analysis
+  - Model Evaluation
+  - Hyperparameter Tuning
+  - Ensemble Learning
+journal: "Systematic Reviews"
+date: "`r Sys.Date()`"
+linenumbers: false
+numbersections: true
+bibliography: FinalExams.bib
+biblio-style: apalike
+classoption: preprint, 3p, authoryear
+output: 
+  rticles::elsevier_article:
+    keep_tex: true
+    citation_package: natbib
+header-includes:
+  - \usepackage{hyperref}
+  - \makeatletter
+  - \renewcommand{\@maketitle}{\newpage\vskip2em\begin{center}\LARGE\textbf{\@title}\par\vskip1em\large\textit{\@subtitle}\end{center}\vskip1.5em}
+  - \makeatother
+---
+
+
+```{r setup, include=FALSE, message=FALSE,warning=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+# Load Packages
+pacman::p_load(officedown,officer,flexdashboard,openxlsx,readxl,zoo,data.table,dplyr,likert,plyr,
+               RColorBrewer,ggplot2,fuzzyjoin,matrixStats,flextable,vtree,DT,shiny,shinythemes,
+               plotly,sjmisc,sjPlot,stringr,reticulate)
+
+
+use_python("C:/Users/LENOVO/AppData/Local/Programs/Python/Python311/python.exe")
+
+```
+
+
+
+# Introduction
+
+This report presents the performance analysis of various machine learning models applied to a regression task. The dataset was preprocessed using Principal Component Analysis (PCA), and models including SGD Regressor, Ridge Regression, and an ensemble model were evaluated. The analysis highlights issues of overfitting and underfitting, hyperparameter tuning results, and the impact of learning rates on model performance.
+
+# Data Source
+
+Data Source (Highlighted): The dataset used for this analysis was sourced from [Your Data Source]. Please replace this placeholder with the specific source of your dataset, e.g., a public repository, internal database, or data provider. Details such as the dataset's origin, collection method, and any preprocessing steps (beyond PCA) should be included here to provide context for the analysis.
+
+# Data Preprocessing
+
+Principal Component Analysis (PCA) was applied to reduce the dimensionality of the dataset. The selected principal components captured 98% of the total variance (Explained Variance Ratio: 0.98), ensuring minimal information loss while simplifying the feature space for modeling.
+
+# Model Performance
+
+## Overfitting and Underfitting
+
+Two baseline models were evaluated to identify overfitting and underfitting:
+
+* **Overfitting Example:** The training Mean Squared Error (MSE) was 267,332,325,731.20, while the test MSE was 2,454,493,620,995.35. The large gap indicates the model overfit the training data, failing to generalize to the test set.
+* **Underfitting Example:** The training MSE was 2,044,852,240,170.99, and the test MSE was 3,612,055,188,515.75. High errors on both sets suggest the model was too simple to capture the data's patterns.
+
+# SGD Regressor
+
+The Stochastic Gradient Descent (SGD) Regressor achieved a validation MSE of 1,945,905,008,859.92. A convergence warning indicated that the maximum number of iterations was reached before convergence. Increasing max_iter or adjusting the learning rate could improve performance.
+
+# Ridge Regression
+
+Ridge Regression with L2 regularization yielded a validation MSE of 1,947,310,364,224.64, slightly higher than the SGD Regressor. This model benefits from regularization to mitigate overfitting, making it a robust baseline.
+
+# Hyperparameter Tuning
+
+A tree-based ensemble model (e.g., Random Forest) was tuned, resulting in the following optimal hyperparameters:
+
+* max_depth: 10
+* min_samples_split: 5
+* $n_(estimators)$: 200
+
+These parameters balance model complexity and generalization.
+
+# Learning Rate Analysis
+
+The impact of learning rates on a gradient-based model was evaluated:
+
+* Learning Rate 0.1: Validation MSE = 2,553,569,301,184.96
+* Learning Rate 0.01: Validation MSE = 2,126,659,885,060.90
+* Learning Rate 0.001: Validation MSE = 1,956,192,154,547.39
+
+The smallest learning rate (0.001) produced the lowest validation MSE, indicating better convergence.
+
+# Ensemble Model
+
+The ensemble model achieved a validation MSE of 2,071,903,070,484.68, higher than the SGD and Ridge models. The final ensemble model, evaluated on the test set, produced:
+
+* Test MSE: 2,188,387,015,192.93
+* Test R² Score: 0.53
+
+The R² score of 0.53 indicates moderate predictive power, explaining 53% of the target variable's variance.
+
+# Discussion
+
+The analysis reveals several insights:
+
+* PCA effectively reduced dimensionality while retaining 98% of the data's variance.
+* Overfitting and underfitting were observed in baseline models, highlighting the need for balanced model complexity.
+* The SGD Regressor and Ridge Regression performed similarly, with SGD slightly outperforming but requiring convergence tuning.
+* The ensemble model's performance was moderate, suggesting potential for improvement through feature engineering or further hyperparameter optimization.
+* Smaller learning rates improved model performance, emphasizing the importance of careful tuning in gradient-based models.
+
+# Conclusion
+
+The evaluated models provide a foundation for the regression task, with the SGD Regressor showing the best validation performance (MSE: 1,945,905,008,859.92). However, the final ensemble model's test R² score of 0.53 indicates moderate predictive accuracy. Future work should focus on addressing the SGD convergence issue, exploring additional feature engineering, and testing other ensemble methods to improve generalization.
+Recommendations
+
+Increase max_iter for the SGD Regressor to ensure convergence.
+Experiment with additional regularization techniques (e.g., Lasso, Elastic Net) to further mitigate overfitting.
+Enhance feature engineering to reduce underfitting in simpler models.
+Test alternative ensemble methods, such as Gradient Boosting or XGBoost, with tuned learning rates.
+Validate the final model on a larger test set to confirm robustness.
+
+
+
+
+\newpage
+
+# References {-}
+
+
+
+
+
+
+
+
+
